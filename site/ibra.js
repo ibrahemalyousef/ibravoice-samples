@@ -1044,6 +1044,34 @@
     document.documentElement.classList.add('ib-has-stick');
   }
 
+  /* ---------- v1.31 (29 نوفمبر): أكثر من 5 مقاطع = واتساب فقط (قراره) ----------
+     الباقة 5 مقاطع ثابتة (لا كمية). أي طلب أكثر من 5 مقاطع يتواصل معي بالواتساب برسالة جاهزة:
+     في صفحة الباقة دائمًا، وفي التعليق الصوتي عند 4 مقاطع تحت اقتراح الباقة. */
+  var BIG_MSG = 'السلام عليكم، أحتاج أكثر من 5 مقاطع تعليق صوتي: العدد ___، ومدة كل مقطع تقريبًا ___ ثانية.';
+  function bigLink(cls) {
+    return '<a class="ib-big ' + (cls || '') + '" href="' + waLink(BIG_MSG) + '" target="_blank" rel="noopener">' + I.wa +
+      '<span>تحتاج أكثر من 5 مقاطع؟ <b>تواصل معي بالواتساب</b></span></a>';
+  }
+  function packBoost() {
+    var info = $('.col-product-info');
+    if (!info) return;
+    var qBox = $('.ib-qty', info);
+    if (qBox && !$('.ib-big', qBox)) qBox.insertAdjacentHTML('beforeend', bigLink('ib-big--vo'));
+    var pidEl = $('.send-notify-product-id');
+    var pid = pidEl ? (pidEl.value || pidEl.getAttribute('value') || '') : '';
+    if (!/^5071dee8/.test(pid) || info.dataset.ibPack) return;
+    info.dataset.ibPack = '1';
+    /* الكمية ثابتة على باقة واحدة، وقائمة زد مخفية */
+    var qSel = $('#product-quantity, select[name="quantity"]', info);
+    if (qSel) {
+      if (qSel.value !== '1') { qSel.value = '1'; qSel.dispatchEvent(new Event('change', { bubbles: true })); }
+      var qGrp = qSel.closest('.form-group, .quantity, .product-quantity, .select-quantity-div') || qSel.parentElement;
+      if (qGrp && !$$('button', qGrp).some(function (b) { return /أضف إلى السلة/.test(b.textContent); })) qGrp.classList.add('ib-sr-box'); else qSel.classList.add('ib-sr-box');
+    }
+    var anchor = $('.ib-per', info) || $('.product-formatted-price', info);
+    if (anchor && !$('.ib-big--pack', info)) anchor.insertAdjacentHTML('afterend', bigLink('ib-big--pack'));
+  }
+
   /* ---------- بطاقات بصرية بدل صور المنتجات ---------- */
   var PV = {
     '3b457ceb': { x: '×1', tag: 'طلب فردي', big: '60', unit: 'ثانية أو أقل', sub: 'إعلان، وثائقي، رد آلي، وأكثر', chips: ['2–3 أيام عمل', 'عيّنة قبل التنفيذ', 'MP3 · WAV'], s: '02-ad.mp3', t: 'تعليق صوتي' },
@@ -1198,6 +1226,7 @@
     try { buildProduct(); } catch (e) { console.warn('ib product', e); }
     try { orderUX(); } catch (e) { console.warn('ib order', e); }
     try { voBoost(); } catch (e) { console.warn('ib vo', e); }
+    try { packBoost(); } catch (e) { console.warn('ib pack', e); }
     try { fixCards(); } catch (e) { console.warn('ib cards', e); }
     /* كروت تنحمّل متأخر (قد يعجبك أيضًا) */
     var tm = null;

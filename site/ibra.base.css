@@ -1056,6 +1056,13 @@ html.ib-on .search-header{backdrop-filter:none!important;-webkit-backdrop-filter
 /* الفواصل الفاضية بين صناديق زد تسوي فراغ بعد إعادة الترتيب */
 html.ib-has-stick .size-box>.custom-field-separator{display:none}
 
+/* v1.31 (29 نوفمبر) — أكثر من 5 مقاطع: تواصل بالواتساب */
+.ib-big{display:none;align-items:center;gap:10px;margin-top:10px;padding:10px 14px;border-radius:14px;border:1.5px dashed color-mix(in oklab,#25D366 55%,transparent);background:color-mix(in oklab,#25D366 7%,#fff);color:var(--ib-ink)!important;text-decoration:none!important;font-size:13.5px;line-height:1.7}
+.ib-big svg{width:20px;height:20px;color:#1da851;flex:none}
+.ib-big b{color:#128c4a}
+.ib-qty.is-max .ib-big,.ib-big--pack{display:flex}
+.ib-big--pack{margin:12px 0 16px}
+
 /* أثناء تحميل الواجهة: نخفي المحتوى الأصلي، ويرجع لحاله بعد 4 ثواني لو صار شي */
 .app-content{opacity:0;animation:ibReveal .01s 4s forwards}
 html.ib-on .app-content{opacity:1;animation:none}
