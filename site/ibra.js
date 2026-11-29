@@ -980,7 +980,7 @@
      3) 15 ثانية مختارة من البداية والبطاقة تتبع المدة  4) النص اختياري بوضوح */
   function voBoost() {
     var info = $('.col-product-info');
-    if (!info || info.dataset.ibVo || !/\/products\/(VO|3b457ceb)/i.test(decodeURIComponent(location.pathname))) return;
+    if (!info || info.dataset.ibVo || !/\/products\/(VO|3b457ceb[\w-]*)\/?$/i.test(decodeURIComponent(location.pathname))) return;
     info.dataset.ibVo = '1';
     var grpOf = function (el) { return el ? (el.closest('.form-group') || el) : null; };
     var durs = $('.ib-durs', info), sel = $('select[data-type="DROPDOWN"]', info);
