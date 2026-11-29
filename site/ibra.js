@@ -975,6 +975,75 @@
     });
   }
 
+  /* ---------- v1.30 (29 نوفمبر): صفحة التعليق الصوتي — الطلب أسرع ----------
+     1) شريط ثابت بالجوال «اطلب الآن · السعر»  2) المدة والعدد أول النموذج، والنص والملفات بعدها
+     3) 15 ثانية مختارة من البداية والبطاقة تتبع المدة  4) النص اختياري بوضوح */
+  function voBoost() {
+    var info = $('.col-product-info');
+    if (!info || info.dataset.ibVo || !/\/products\/(VO|3b457ceb)/i.test(decodeURIComponent(location.pathname))) return;
+    info.dataset.ibVo = '1';
+    var grpOf = function (el) { return el ? (el.closest('.form-group') || el) : null; };
+    var durs = $('.ib-durs', info), sel = $('select[data-type="DROPDOWN"]', info);
+    var gDur = grpOf(sel), qBox = $('.ib-qty', info);
+    var gExp = grpOf($$('.custom-checkbox-input', info).filter(function (cb) { var l = cb.closest('label'); return l && /24 ساعة|سريع/.test(l.textContent); })[0]);
+    var waIn = $$('input', info).filter(function (x) { return /05/.test(x.getAttribute('placeholder') || ''); })[0];
+    var gWa = grpOf(waIn), ta = $('textarea', info), gText = grpOf(ta), gFile = grpOf($('.file-label', info));
+
+    /* 2) الترتيب: المدة والعدد والتسليم السريع أول، وبعدها «تفاصيل طلبك»: الواتساب ← النص ← الملفات
+       (زد يحط حقول الإدخال في أكثر من صندوق #product-custom-user-input-fields داخل .size-box) */
+    var boxOf = function (g) { return g ? g.closest('[id="product-custom-user-input-fields"]') : null; };
+    var sb = (boxOf(gWa) || boxOf(gText) || boxOf(gFile) || {}).parentNode;
+    if (sb && gDur && sb.contains(gDur)) {
+      var seen = [];
+      [gWa, gText, gFile].forEach(function (g) { var b = boxOf(g); if (b && seen.indexOf(b) < 0) { seen.push(b); sb.appendChild(b); } if (b && g.parentNode === b) b.appendChild(g); });
+      if (seen[0] && !$('.ib-sec', info)) seen[0].insertAdjacentHTML('beforebegin', '<p class="ib-sec">تفاصيل طلبك</p>');
+    }
+
+    /* 4) النص اختياري */
+    if (gText && !$('.ib-opt-note', gText)) gText.insertAdjacentHTML('beforeend', '<p class="ib-opt-note">ما عندك النص الحين؟ أكمل طلبك وأرسله لي بالواتساب.</p>');
+
+    /* 3) 15 ثانية افتراضيًا + بطاقة المنتج تتبع المدة */
+    var pv = $('.ib-pvis__big');
+    var syncCard = function (b) {
+      if (!pv || !b) return;
+      var n = (/(\d+)/.exec($('b', b) ? $('b', b).textContent : '') || [])[1];
+      if (!n) return;
+      pv.innerHTML = '<b>' + n + '</b><span>ثانية</span>';
+    };
+    if (durs) {
+      $$('.ib-dur', durs).forEach(function (b) { b.addEventListener('click', function () { syncCard(b); }); });
+      var firstDur = $('.ib-dur', durs);
+      if (sel && !sel.value && firstDur) firstDur.click(); else syncCard($('.ib-dur.is-on', durs));
+    }
+
+    /* 1) شريط ثابت بالجوال: السعر الحالي + «اطلب الآن» */
+    var btn = $$('button', info).filter(function (b) { return /أضف إلى السلة/.test(b.textContent); })[0];
+    var priceEl = $('.product-formatted-price', info);
+    if (!btn || $('.ib-stick')) return;
+    var bar = h('<div class="ib-stick" role="region" aria-label="اطلب الآن"><div class="ib-stick__p"><small>الإجمالي</small><b>—</b></div>' +
+      '<button type="button" class="ib-stick__b">اطلب الآن ' + I.arrow + '</button></div>');
+    document.body.appendChild(bar);
+    var syncPrice = function () {
+      if (!priceEl) return;
+      var sm = $('small', priceEl), cl = priceEl.cloneNode(true), cs = $('small', cl);
+      if (cs) cs.remove();
+      $('.ib-stick__p b', bar).innerHTML = cl.innerHTML.trim();
+      $('.ib-stick__p small', bar).textContent = sm ? sm.textContent.trim() : 'الإجمالي';
+    };
+    syncPrice();
+    if (priceEl) try { new MutationObserver(syncPrice).observe(priceEl, { childList: true, subtree: true, characterData: true }); } catch (e) {}
+    $('.ib-stick__b', bar).addEventListener('click', function () {
+      var target = (waIn && !waIn.value) ? gWa : btn;
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (target === gWa && waIn) setTimeout(function () { try { waIn.focus({ preventScroll: true }); } catch (e) {} }, 450);
+    });
+    /* يختفي إذا الزر الأصلي ظاهر بالشاشة */
+    try {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { bar.classList.toggle('is-off', e.isIntersecting); }); }, { threshold: 0.2 }).observe(btn);
+    } catch (e) {}
+    document.documentElement.classList.add('ib-has-stick');
+  }
+
   /* ---------- بطاقات بصرية بدل صور المنتجات ---------- */
   var PV = {
     '3b457ceb': { x: '×1', tag: 'طلب فردي', big: '60', unit: 'ثانية أو أقل', sub: 'إعلان، وثائقي، رد آلي، وأكثر', chips: ['2–3 أيام عمل', 'عيّنة قبل التنفيذ', 'MP3 · WAV'], s: '02-ad.mp3', t: 'تعليق صوتي' },
@@ -1128,6 +1197,7 @@
     try { cardTiles(); } catch (e) { console.warn('ib tiles', e); }
     try { buildProduct(); } catch (e) { console.warn('ib product', e); }
     try { orderUX(); } catch (e) { console.warn('ib order', e); }
+    try { voBoost(); } catch (e) { console.warn('ib vo', e); }
     try { fixCards(); } catch (e) { console.warn('ib cards', e); }
     /* كروت تنحمّل متأخر (قد يعجبك أيضًا) */
     var tm = null;
