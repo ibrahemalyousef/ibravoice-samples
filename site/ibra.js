@@ -7,7 +7,7 @@
     wa: '966545057115',
     handle: 'ibralyousef',
     hero: 'a', /* معتمد 2026-11-25: البنر الهادي */
-    audioBase: window.IBRA_AUDIO_BASE || 'https://cdn.jsdelivr.net/gh/brhomy4080-wq/ibravoice-samples@v1/',
+    audioBase: window.IBRA_AUDIO_BASE || 'https://cdn.jsdelivr.net/gh/ibrahemalyousef/ibravoice-samples@v1/',
     links: {
       vo: '/products/VO',
       vip: '/products/VIP',
@@ -714,7 +714,7 @@
       $('.ib-reel__frame', f).innerHTML = '<iframe src="' + src + '" loading="lazy" allow="encrypted-media; fullscreen; autoplay" allowfullscreen title="' + (f.dataset.t || '') + '"></iframe>';
     };
     /* خفّة: غلاف ثابت أولًا، ومشغّل تيك توك ينحمّل فقط لما العميل يضغط */
-    var COVER = 'https://cdn.jsdelivr.net/gh/brhomy4080-wq/ibravoice-samples@429b6bf29a33afa56bff3da66c03a0a389785ff6/img/reels/';
+    var COVER = 'https://cdn.jsdelivr.net/gh/ibrahemalyousef/ibravoice-samples@429b6bf29a33afa56bff3da66c03a0a389785ff6/img/reels/';
     figs.forEach(function (f) {
       if (f.dataset.facade) return;
       f.dataset.facade = '1';
@@ -1063,7 +1063,7 @@
 
   /* ---------- SEO: بيانات منظّمة + نص بديل للصور ---------- */
   function seoBoost() {
-    var CDN = 'https://cdn.jsdelivr.net/gh/brhomy4080-wq/ibravoice-samples@82d14154bfb6826e314087c56a883f06c859ac1a/img/';
+    var CDN = 'https://cdn.jsdelivr.net/gh/ibrahemalyousef/ibravoice-samples@82d14154bfb6826e314087c56a883f06c859ac1a/img/';
     if (location.pathname === '/' && !$('#ib-ld')) {
       var ld = {
         '@context': 'https://schema.org',
