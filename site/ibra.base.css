@@ -1063,6 +1063,12 @@ html.ib-has-stick .size-box>.custom-field-separator{display:none}
 .ib-qty.is-max .ib-big,.ib-big--pack{display:flex}
 .ib-big--pack{margin:12px 0 16px}
 
+/* v1.32 (30 نوفمبر) — ترتيب المسافات في نموذج التعليق الصوتي على الديسكتوب: الثيم يعطي <p> داخل .size-box حشوة 72px */
+.size-box > .ib-sec{padding:0!important;margin:22px 0 12px!important;line-height:1.4}
+.size-box > [id="product-custom-user-input-fields"] .form-group{margin-bottom:16px!important}
+.size-box > [id="product-custom-user-input-fields"] .form-group label{margin-bottom:8px}
+.ib-opt-note{margin-top:8px!important}
+
 /* أثناء تحميل الواجهة: نخفي المحتوى الأصلي، ويرجع لحاله بعد 4 ثواني لو صار شي */
 .app-content{opacity:0;animation:ibReveal .01s 4s forwards}
 html.ib-on .app-content{opacity:1;animation:none}
