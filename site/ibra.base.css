@@ -1032,8 +1032,8 @@ html.ib-on .search-header{backdrop-filter:none!important;-webkit-backdrop-filter
 .ib-plan--feat .ib-plan__note,.ib-pk .ib-plan__note{color:rgba(243,241,236,.88);opacity:1;font-size:14px}
 
 /* v1.30 (29 نوفمبر) — صفحة التعليق الصوتي: شريط ثابت بالجوال، ترتيب النموذج، النص اختياري، بطاقة أصغر */
-.ib-sec{margin:18px 0 6px;font-weight:700;font-size:15px;color:#0b2734;display:flex;align-items:center;gap:8px}
-.ib-sec::after{content:"";flex:1;height:1px;background:#e9e1d3}
+.ib-osec{margin:18px 0 6px;font-weight:700;font-size:15px;color:#0b2734;display:flex;align-items:center;gap:8px}
+.ib-osec::after{content:"";flex:1;height:1px;background:#e9e1d3}
 .ib-opt-note{margin:6px 2px 0;font-size:12.5px;color:#a8650f;line-height:1.7}
 .ib-stick{display:none}
 @media (max-width:768px){
@@ -1064,7 +1064,7 @@ html.ib-has-stick .size-box>.custom-field-separator{display:none}
 .ib-big--pack{margin:12px 0 16px}
 
 /* v1.32 (30 نوفمبر) — ترتيب المسافات في نموذج التعليق الصوتي على الديسكتوب: الثيم يعطي <p> داخل .size-box حشوة 72px */
-.size-box > .ib-sec{padding:0!important;margin:22px 0 12px!important;line-height:1.4}
+.size-box > .ib-osec{padding:0!important;margin:22px 0 12px!important;line-height:1.4}
 .size-box > [id="product-custom-user-input-fields"] .form-group{margin-bottom:16px!important}
 .size-box > [id="product-custom-user-input-fields"] .form-group label{margin-bottom:8px}
 .ib-opt-note{margin-top:8px!important}

@@ -996,7 +996,7 @@
     if (sb && gDur && sb.contains(gDur)) {
       var seen = [];
       [gWa, gText, gFile].forEach(function (g) { var b = boxOf(g); if (b && seen.indexOf(b) < 0) { seen.push(b); sb.appendChild(b); } if (b && g.parentNode === b) b.appendChild(g); });
-      if (seen[0] && !$('.ib-sec', info)) seen[0].insertAdjacentHTML('beforebegin', '<p class="ib-sec">تفاصيل طلبك</p>');
+      if (seen[0] && !$('.ib-osec', info)) seen[0].insertAdjacentHTML('beforebegin', '<p class="ib-osec">تفاصيل طلبك</p>');
     }
 
     /* 4) النص اختياري */
