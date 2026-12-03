@@ -88,7 +88,7 @@
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function h(html) { var t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; }
-  function waLink(msg) { return 'https://wa.me/' + C.wa + '?text=' + encodeURIComponent(msg || 'السلام عليكم، أرغب في الاستفسار عن التعليق الصوتي'); }
+  function waLink() { return 'https://wa.me/' + C.wa; } // بدون رسالة جاهزة (طلبه 4 ديسمبر)
   function ready(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
   function money(n) { return Number(n).toLocaleString('en-US'); }
   var SAR = '<span class="ib-sar">ر.س</span>';
