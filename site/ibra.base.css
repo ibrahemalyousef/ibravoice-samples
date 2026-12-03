@@ -1130,6 +1130,39 @@ html.ib-has-stick .size-box>.custom-field-separator{display:none}
  .ib-home:not(.ib-spage) .ib-samples,.ib-home:not(.ib-spage) .ib-feats__grid,.ib-home:not(.ib-spage) .ib-plans{gap:12px}
 }
 
+/* v1.41 (3 ديسمبر) — unslop: صفحة التعليق الصوتي (أوزان 500، بلا توهّج، لا نص أصغر من 13، واتساب داخل الشريط بالجوال). unslop by @heydamir (CC BY 4.0) */
+html.ib-is-vo h1{font-weight:600!important}
+html.ib-is-vo .ib-price,html.ib-is-vo .product-formatted-price{font-weight:500!important}
+html.ib-is-vo .ib-pvis{background:var(--ib-ink)}
+html.ib-is-vo .ib-pvis::before{display:none}
+html.ib-is-vo .ib-pvis__big b{font-weight:500;letter-spacing:0}
+html.ib-is-vo .ib-pvis__big span,html.ib-is-vo .ib-pvis__tag,html.ib-is-vo .ib-x1c,html.ib-is-vo .ib-pill-play,html.ib-is-vo .ib-pill-play__t,html.ib-is-vo .ib-mini__t,html.ib-is-vo .ib-qty__b,html.ib-is-vo .ib-qty__n,html.ib-is-vo .ib-dur b,html.ib-is-vo .ib-dur span,html.ib-is-vo .ib-ptag,html.ib-is-vo .ib-osec,html.ib-is-vo .ib-drop button{font-weight:500;letter-spacing:0}
+html.ib-is-vo .ib-qty__l{font-size:13px;font-weight:500}
+html.ib-is-vo .col-product-info label,html.ib-is-vo .col-product-info .input-label,html.ib-is-vo .col-product-info label .text-color-primary{font-weight:500!important}
+html.ib-is-vo #product-custom-user-option-fields{margin-top:16px}
+html.ib-is-vo .ib-durs{gap:12px}
+html.ib-is-vo .btn-add-to-cart{font-weight:500!important;box-shadow:none!important}
+html.ib-is-vo .ib-play,html.ib-is-vo .ib-play:hover,html.ib-is-vo .ib-play.is-playing{box-shadow:none}
+html.ib-is-vo .product-title,html.ib-is-vo #product-description .description-title,html.ib-is-vo #product-description .description-paragrah h2,html.ib-is-vo #product-description .description-paragrah a,html.ib-is-vo #product-description strong,html.ib-is-vo #product-description b{font-weight:500!important}
+html.ib-is-vo .col-product-info section > p{font-size:15px!important;line-height:1.7!important}
+html.ib-is-vo #product-description-a{font-size:13px!important}
+html.ib-is-vo .ib-opt-note{font-size:13px}
+html.ib-is-vo .product-card-rating-count{font-size:13px!important}
+.ib-stick__a{display:flex;align-items:center;gap:8px}
+.ib-stick__wa{display:none}
+@media (max-width:768px){
+  html.ib-is-vo .ib-stick__wa{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#25d366;color:#06301a!important}
+  html.ib-is-vo .ib-stick__wa svg{width:22px;height:22px;fill:currentColor}
+  html.ib-is-vo:has(.ib-stick:not(.is-off)) .ib-wa-float{display:none}
+  html.ib-is-vo .ib-stick__p small{font-size:13px}
+  html.ib-is-vo .ib-stick__p b,html.ib-is-vo .ib-stick__b{font-weight:500}
+  html.ib-is-vo .ib-durs{gap:8px}
+}
+/* الفوتر (كل الصفحات): لا نص أصغر من 13 */
+html.ib-on .footer .footer-about-us-links-div a,html.ib-on .footer .footer-about-us-links-div p,html.ib-on .footer p,html.ib-on .footer .footer-copyrights{font-size:13px!important}
+html.ib-is-vo .badge-name,html.ib-is-vo .badge-name *{font-size:13px!important;font-weight:500!important}
+html.ib-is-vo .ib-wa-float{font-weight:500}
+
 /* أثناء تحميل الواجهة: نخفي المحتوى الأصلي، ويرجع لحاله بعد 4 ثواني لو صار شي */
 .app-content{opacity:0;animation:ibReveal .01s 4s forwards}
 html.ib-on .app-content{opacity:1;animation:none}

@@ -735,6 +735,7 @@
     document.documentElement.classList.add('ib-is-product');
     var path = decodeURIComponent(location.pathname);
     var isVO = /\/products\/(VO|3b457ceb)/i.test(path);
+    if (isVO) { document.documentElement.classList.add('ib-is-vo'); tamaraFit(); }
     var isVIP = /\/products\/(VIP|105da1b6)/i.test(path);
     var pidEl = $('.send-notify-product-id');
     if (pidEl && /^(5071dee8|9ba65d77)/.test(pidEl.value || pidEl.getAttribute('value') || '')) document.documentElement.classList.add('ib-nobadge');
@@ -1021,7 +1022,8 @@
     var priceEl = $('.product-formatted-price', info);
     if (!btn || $('.ib-stick')) return;
     var bar = h('<div class="ib-stick" role="region" aria-label="اطلب الآن"><div class="ib-stick__p"><small>الإجمالي</small><b>—</b></div>' +
-      '<button type="button" class="ib-stick__b">اطلب الآن ' + I.arrow + '</button></div>');
+      '<div class="ib-stick__a"><a class="ib-stick__wa" href="' + waLink() + '" target="_blank" rel="noopener" aria-label="تواصل عبر الواتساب">' + I.wa + '</a>' +
+      '<button type="button" class="ib-stick__b">اطلب الآن ' + I.arrow + '</button></div></div>');
     document.body.appendChild(bar);
     var syncPrice = function () {
       if (!priceEl) return;
@@ -1203,6 +1205,19 @@
       }
       im.alt = alt.slice(0, 120);
     });
+  }
+
+  /* ---------- تمارا بالجوال: الشعار فوق والنص بعرض كامل (v1.41) ---------- */
+  function tamaraFit() {
+    var css = '@media (max-width:575px){.summary-widget-content{flex-direction:column-reverse!important;align-items:flex-start!important;gap:8px!important}.content-wrapper{width:100%!important;max-width:none!important}}';
+    var n = 0, t = setInterval(function () {
+      var w = document.querySelector('tamara-widget'), sr = w && w.shadowRoot;
+      if (sr && !w.dataset.ibTf) {
+        try { var sh = new CSSStyleSheet(); sh.replaceSync(css); sr.adoptedStyleSheets = sr.adoptedStyleSheets.concat([sh]); w.dataset.ibTf = '1'; } catch (e) {}
+      }
+      if (w && w.dataset.ibTf && sr.adoptedStyleSheets.length === 0) w.dataset.ibTf = '';
+      if (++n > 80) clearInterval(t);
+    }, 250);
   }
 
   /* ---------- زر واتساب عائم ---------- */
