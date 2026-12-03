@@ -7,7 +7,7 @@
     wa: '966545057115',
     handle: 'ibralyousef',
     hero: 'a', /* معتمد 2026-11-25: البنر الهادي */
-    audioBase: window.IBRA_AUDIO_BASE || 'https://cdn.jsdelivr.net/gh/ibrahemalyousef/ibravoice-samples@v1/',
+    audioBase: window.IBRA_AUDIO_BASE || 'https://cdn.jsdelivr.net/gh/ibrahemalyousef/ibravoice-samples@v2/a2/',
     links: {
       vo: '/products/VO',
       vip: '/products/VIP',
@@ -27,18 +27,18 @@
       { k: 'snapchat', t: 'سناب شات', u: 'https://www.snapchat.com/add/ibralyousef' }
     ],
     samples: [
-      { t: 'الإعلاني', d: 'حيوي ومقنع، يبيع المنتج من أول جملة', f: '02-ad.mp3', g: 'biz' },
-      { t: 'الوثائقي', d: 'رسمي وموثوق للأفلام الوثائقية', f: '01-documentary.mp3', g: 'info' },
-      { t: 'الرد الآلي', d: 'واضح وسلس لأنظمة IVR', f: '03-ivr.mp3', g: 'biz' },
-      { t: 'الإخباري', d: 'جاد ومحايد بنبرة نشرة', f: '04-news.mp3', g: 'info' },
-      { t: 'التعليمي', d: 'بسيط يُوصل المعلومة بسهولة', f: '05-education.mp3', g: 'info' },
-      { t: 'القصصي', d: 'مشوّق يشدّ المستمع حتى النهاية', f: '06-story.mp3', g: 'art' },
-      { t: 'الشعر', d: 'إلقاء يبرز الإيقاع والإحساس', f: '07-poetry.mp3', g: 'art' },
-      { t: 'الدرامي', d: 'تعبير عاطفي للمشاهد التمثيلية', f: '08-drama.mp3', g: 'art' },
-      { t: 'التوعوي', d: 'موجّه لقضايا صحية واجتماعية', f: '09-awareness.mp3', g: 'info' },
-      { t: 'الترفيهي', d: 'مرح وخفيف للبرامج والأطفال', f: '10-fun.mp3', g: 'art' },
-      { t: 'الرسمي', d: 'للمؤتمرات والخطابات الرسمية', f: '11-formal.mp3', g: 'biz' },
-      { t: 'الحماسي', d: 'طاقة عالية للرياضة والعروض', f: '12-hype.mp3', g: 'biz' }
+      { t: 'صوتٌ يُقنع', d: 'إعلانات', tone: 'حيوي', f: '02-ad.mp3', g: 'biz' },
+      { t: 'صوتٌ يُعرّف', d: 'أفلام مؤسسية', tone: 'حيوي', f: '12-hype.mp3', g: 'biz' },
+      { t: 'صوتٌ يوثّق', d: 'أفلام وثائقية', tone: 'هادئ', f: '01-documentary.mp3', g: 'info' },
+      { t: 'صوتٌ يُخبر', d: 'تقارير وأخبار', tone: 'رسمي', f: '04-news.mp3', g: 'info' },
+      { t: 'صوتٌ يفتتح', d: 'حفلات ومناسبات', tone: 'رسمي', f: '11-formal.mp3', g: 'biz' },
+      { t: 'صوتٌ يستقبل', d: 'رد آلي', f: '03-ivr-gov.mp3', g: 'biz', two: [['للجهات', '03-ivr-gov.mp3'], ['للمتاجر', '03-ivr.mp3']] },
+      { t: 'صوتٌ يعلّم', d: 'تدريب وتعليم', tone: 'هادئ', f: '05-education.mp3', g: 'info' },
+      { t: 'صوتٌ يدعو للخير', d: 'أوقاف وجمعيات', tone: 'دافئ', f: '09-awareness.mp3', g: 'info' },
+      { t: 'صوتٌ يحكي', d: 'قصص', tone: 'هادئ', f: '06-story.mp3', g: 'art' },
+      { t: 'صوتٌ يلامس', d: 'رسائل مؤثّرة', tone: 'مؤثّر', f: '08-drama.mp3', g: 'art' },
+      { t: 'صوتٌ يُلقي', d: 'شعر', tone: 'مؤثّر', f: '07-poetry.mp3', g: 'art' },
+      { t: 'صوتٌ يُبهج', d: 'محتوى خفيف', tone: 'مرح', f: '10-fun.mp3', g: 'art' }
     ],
     reels: [
       { p: 'tt', id: '7660245006539590933', t: 'ليه أحب التعليق الصوتي؟' },
@@ -135,13 +135,32 @@
     if (m) { var g = $('.ib-samples'); if (g) g.classList.add('is-all'); m.parentNode.remove(); }
   });
 
+  function sampleMeta(s) {
+    if (s.two) return '<span class="ib-two" role="group" aria-label="اختر النسخة">' + s.two.map(function (o, k) {
+      return '<button type="button" class="ib-two__b' + (k ? '' : ' is-on') + '" data-ib-two="' + o[1] + '">' + o[0] + '</button>';
+    }).join('') + '</span>';
+    return s.tone ? '<span class="ib-tone">' + s.tone + '</span>' : '';
+  }
   function sampleCard(s, i) {
     return '<article class="ib-sample" data-ib-card>' +
       '<button class="ib-play" data-ib-play data-src="' + s.f + '" aria-label="تشغيل"><span class="ib-ic">' + I.play + '</span></button>' +
-      '<div class="ib-sample__txt"><h3>' + s.t + '</h3><p>' + s.d + '</p><div class="ib-bar"><i></i></div></div>' +
+      '<div class="ib-sample__txt"><h3>' + s.t + '</h3><p>' + s.d + sampleMeta(s) + '</p><div class="ib-bar"><i></i></div></div>' +
       '<span class="ib-sample__n">' + String(i + 1).padStart(2, '0') + '</span>' +
       '</article>';
   }
+  /* بطاقة الرد الآلي: نسختين (للجهات / للمتاجر) */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ib-two]');
+    if (!b) return;
+    e.preventDefault();
+    var card = b.closest('[data-ib-card]'), pl = card && $('[data-ib-play]', card);
+    if (!pl || b.classList.contains('is-on')) return;
+    $$('[data-ib-two]', card).forEach(function (x) { x.classList.toggle('is-on', x === b); });
+    var wasPlaying = current === pl && !audio.paused;
+    pl.setAttribute('data-src', b.getAttribute('data-ib-two'));
+    resetBar(pl);
+    if (wasPlaying) { audio.pause(); toggle(pl); }
+  });
 
   /* ---------- الصفحة الرئيسية ---------- */
   function buildHome() {
@@ -297,7 +316,7 @@
       '<section class="ib-hero ib-hero--a ib-hero--s"><div class="ib-wrap ib-hero__in">' +
         '<p class="ib-kicker ib-kicker--light">العيّنات الصوتية</p>' +
         '<h1>اسمع قبل أن تطلب،<br><em>واختر صوت فكرتك.</em></h1>' +
-        '<p class="ib-lead">12 لون أداء، مدة كل عيّنة 15 ثانية. اضغط على التشغيل وجرّب بنفسك.</p>' +
+        '<p class="ib-lead">12 لونًا من أعمال حقيقية، مدة كل عيّنة 15 ثانية. اضغط على التشغيل وجرّب بنفسك.</p>' +
         '<div class="ib-actions ib-actions--center">' +
           '<button type="button" class="ib-pill-play" data-ib-all aria-label="شغّل الكل"><span class="ib-ic">' + I.play + '</span><span class="ib-pill-play__t">شغّل كل العيّنات</span><span class="ib-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>' +
         '</div>' +
@@ -318,7 +337,7 @@
         head('الخطوة التالية', 'أعجبك الصوت؟', 'اختر ما يناسبك.', '') +
         '<div class="ib-next">' +
           nextCard(C.links.vo, 'مقطع واحد', 'يبدأ من 190 ر.س', 'لإعلان أو فيديو أو رد آلي.') +
-          nextCard(C.links.packs, 'الباقات', 'المقطع من 279 ر.س', 'لمحتوى مستمر بهوية صوتية ثابتة.', true) +
+          nextCard(C.links.p5, 'باقة 5 مقاطع', 'المقطع بـ 298 ر.س', 'لمحتوى مستمر بهوية صوتية ثابتة.', true) +
           nextCard(waLink('السلام عليكم، أرغب في طلب تعليق صوتي مخصّص لمشروعي'), 'طلب مخصّص', 'يبدأ من 1,500 ر.س', 'للجهات والحملات الكبيرة.') +
         '</div>' +
       '</div></section>' +

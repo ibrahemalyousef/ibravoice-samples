@@ -1071,63 +1071,63 @@ html.ib-has-stick .size-box>.custom-field-separator{display:none}
 
 /* v1.40 (3 ديسمبر) — unslop: تلميع الرئيسية (خطوط أهدأ، بلا توهّج، سلّم مقاسات، مسافات موحّدة). unslop by @heydamir (CC BY 4.0) */
 /* الخطوط: أوزان 500، العنوان الرئيسي 600، تباعد حروف صفر، سلّم 13/15/17/22/32/44/64 */
-.ib-home:not(.ib-spage) h1{font-size:clamp(40px,6vw,64px);line-height:1.3;font-weight:600}
-.ib-home:not(.ib-spage) .ib-head h2{font-size:clamp(32px,4.2vw,44px);line-height:1.35;font-weight:500}
-.ib-home:not(.ib-spage) .ib-head h2 em{color:inherit}
-.ib-home:not(.ib-spage) .ib-partners h2,.ib-home:not(.ib-spage) .ib-partners h3,.ib-home:not(.ib-spage) .ib-reviews h2,.ib-home:not(.ib-spage) .ib-reviews h3{font-size:32px!important;line-height:1.35!important;font-weight:500!important}
-.ib-home:not(.ib-spage) .ib-reviews h4,.ib-home:not(.ib-spage) .ib-reviews h5,.ib-home:not(.ib-spage) .ib-reviews h6,.ib-home:not(.ib-spage) .ib-reviews [class*="name"]{font-size:17px!important;font-weight:500!important;line-height:1.4!important}
-.ib-home:not(.ib-spage) .ib-final h2{font-size:clamp(32px,5vw,44px);line-height:1.35;font-weight:500}
-.ib-home:not(.ib-spage) .ib-lead,.ib-home:not(.ib-spage) .ib-sub,.ib-home:not(.ib-spage) .ib-final p{font-size:17px;line-height:1.8}
-.ib-home:not(.ib-spage) .ib-feat h3,.ib-home:not(.ib-spage) .ib-sample h3,.ib-home:not(.ib-spage) .ib-jr__tab b{font-size:17px;font-weight:500;line-height:1.4}
-.ib-home:not(.ib-spage) .ib-feat p,.ib-home:not(.ib-spage) .ib-sample p,.ib-home:not(.ib-spage) .ib-jr__body > p:not(.ib-jr__k){font-size:15px;line-height:1.7}
-.ib-home:not(.ib-spage) .ib-sample__n,.ib-home:not(.ib-spage) .ib-jr__n{font-size:13px;font-weight:500;letter-spacing:0;color:var(--ib-muted)}
-.ib-home:not(.ib-spage) .ib-plan h3{font-size:22px;font-weight:500;line-height:1.35}
-.ib-home:not(.ib-spage) .ib-plan__tag,.ib-home:not(.ib-spage) .ib-jr__k,.ib-home:not(.ib-spage) .ib-jr__chips li{font-size:13px;font-weight:500}
-.ib-home:not(.ib-spage) .ib-plan__price{font-size:32px;font-weight:500}
-.ib-home:not(.ib-spage) .ib-plan__price small,.ib-home:not(.ib-spage) .ib-plan__note{font-size:13px}
-.ib-home:not(.ib-spage) .ib-rows li{font-size:15px;padding:12px 0}
-.ib-home:not(.ib-spage) .ib-rows li b{font-weight:500}
-.ib-home:not(.ib-spage) .ib-jr__body h3{font-size:22px;font-weight:500;line-height:1.35}
-.ib-home:not(.ib-spage) .ib-jr__big{font-size:64px;font-weight:400;letter-spacing:0;-webkit-text-stroke:1.5px var(--ib-accent)}
-.ib-home:not(.ib-spage) .ib-q summary{font-size:17px;font-weight:500}
-.ib-home:not(.ib-spage) .ib-btn,.ib-home:not(.ib-spage) .ib-pill-play,.ib-home:not(.ib-spage) .ib-cardbtn{font-weight:500!important}
-.ib-home:not(.ib-spage) .ib-badge-live{font-size:15px}
-.ib-home:not(.ib-spage) .ib-odo{font-weight:500}
-.ib-home:not(.ib-spage) .ib-x1c,.ib-home:not(.ib-spage) .ib-handle{letter-spacing:0;font-weight:500}
+.ib-home h1{font-size:clamp(40px,6vw,64px);line-height:1.3;font-weight:600}
+.ib-home .ib-head h2{font-size:clamp(32px,4.2vw,44px);line-height:1.35;font-weight:500}
+.ib-home .ib-head h2 em{color:inherit}
+.ib-home .ib-partners h2,.ib-home .ib-partners h3,.ib-home .ib-reviews h2,.ib-home .ib-reviews h3{font-size:32px!important;line-height:1.35!important;font-weight:500!important}
+.ib-home .ib-reviews h4,.ib-home .ib-reviews h5,.ib-home .ib-reviews h6,.ib-home .ib-reviews [class*="name"]{font-size:17px!important;font-weight:500!important;line-height:1.4!important}
+.ib-home .ib-final h2{font-size:clamp(32px,5vw,44px);line-height:1.35;font-weight:500}
+.ib-home .ib-lead,.ib-home .ib-sub,.ib-home .ib-final p{font-size:17px;line-height:1.8}
+.ib-home .ib-feat h3,.ib-home .ib-sample h3,.ib-home .ib-jr__tab b{font-size:17px;font-weight:500;line-height:1.4}
+.ib-home .ib-feat p,.ib-home .ib-sample p,.ib-home .ib-jr__body > p:not(.ib-jr__k){font-size:15px;line-height:1.7}
+.ib-home .ib-sample__n,.ib-home .ib-jr__n{font-size:13px;font-weight:500;letter-spacing:0;color:var(--ib-muted)}
+.ib-home .ib-plan h3{font-size:22px;font-weight:500;line-height:1.35}
+.ib-home .ib-plan__tag,.ib-home .ib-jr__k,.ib-home .ib-jr__chips li{font-size:13px;font-weight:500}
+.ib-home .ib-plan__price{font-size:32px;font-weight:500}
+.ib-home .ib-plan__price small,.ib-home .ib-plan__note{font-size:13px}
+.ib-home .ib-rows li{font-size:15px;padding:12px 0}
+.ib-home .ib-rows li b{font-weight:500}
+.ib-home .ib-jr__body h3{font-size:22px;font-weight:500;line-height:1.35}
+.ib-home .ib-jr__big{font-size:64px;font-weight:400;letter-spacing:0;-webkit-text-stroke:1.5px var(--ib-accent)}
+.ib-home .ib-q summary{font-size:17px;font-weight:500}
+.ib-home .ib-btn,.ib-home .ib-pill-play,.ib-home .ib-cardbtn{font-weight:500!important}
+.ib-home .ib-badge-live{font-size:15px}
+.ib-home .ib-odo{font-weight:500}
+.ib-home .ib-x1c,.ib-home .ib-handle{letter-spacing:0;font-weight:500}
 /* الألوان: كحلي سادة، بلا هالات ولا توهّج ولا نص متدرّج */
-.ib-home:not(.ib-spage) .ib-hero{background:var(--ib-ink)}
-.ib-home:not(.ib-spage) .ib-hero::after{display:none}
-.ib-home:not(.ib-spage) .ib-final{background-image:none}
-.ib-home:not(.ib-spage) .ib-badge-live{box-shadow:none;border-color:rgba(234,156,51,.3)}
-.ib-home:not(.ib-spage) .ib-dot{animation:none!important;box-shadow:none!important}
-.ib-home:not(.ib-spage) .ib-play,.ib-home:not(.ib-spage) .ib-play:hover,.ib-home:not(.ib-spage) .ib-play.is-playing{box-shadow:none}
-.ib-home:not(.ib-spage) .ib-sample.is-playing{box-shadow:none}
-.ib-home:not(.ib-spage) .ib-reel__play{box-shadow:none;border:1px solid rgba(255,255,255,.18)}
-.ib-home:not(.ib-spage) .ib-feat:hover{transform:translateY(-2px);border-color:rgba(234,156,51,.45)!important;box-shadow:var(--ib-shadow)!important}
-.ib-home:not(.ib-spage) .ib-feat:hover .ib-chip{transform:none;box-shadow:none}
-.ib-home:not(.ib-spage) .ib-plan--feat{transform:translateY(-8px);box-shadow:0 8px 24px rgba(11,39,52,.18)!important;border-color:rgba(234,156,51,.6)!important}
-.ib-home:not(.ib-spage) .ib-plan--feat::before,.ib-home:not(.ib-spage) .ib-plan--feat::after{display:none!important}
-.ib-home:not(.ib-spage) .ib-plan--feat h3{background:none;color:#fff!important}
-.ib-home:not(.ib-spage) .ib-jr__track i{background:var(--ib-accent)}
-.ib-home:not(.ib-spage) .ib-jr__tab:hover{box-shadow:none}
-.ib-home:not(.ib-spage) .ib-jr__tab.is-on{box-shadow:0 8px 24px rgba(11,39,52,.18)}
-.ib-home:not(.ib-spage) .ib-jr__tab.is-on .ib-jr__ic{box-shadow:none;transform:none}
+.ib-home .ib-hero{background:var(--ib-ink)}
+.ib-home .ib-hero::after{display:none}
+.ib-home .ib-final{background-image:none}
+.ib-home .ib-badge-live{box-shadow:none;border-color:rgba(234,156,51,.3)}
+.ib-home .ib-dot{animation:none!important;box-shadow:none!important}
+.ib-home .ib-play,.ib-home .ib-play:hover,.ib-home .ib-play.is-playing{box-shadow:none}
+.ib-home .ib-sample.is-playing{box-shadow:none}
+.ib-home .ib-reel__play{box-shadow:none;border:1px solid rgba(255,255,255,.18)}
+.ib-home .ib-feat:hover{transform:translateY(-2px);border-color:rgba(234,156,51,.45)!important;box-shadow:var(--ib-shadow)!important}
+.ib-home .ib-feat:hover .ib-chip{transform:none;box-shadow:none}
+.ib-home .ib-plan--feat{transform:translateY(-8px);box-shadow:0 8px 24px rgba(11,39,52,.18)!important;border-color:rgba(234,156,51,.6)!important}
+.ib-home .ib-plan--feat::before,.ib-home .ib-plan--feat::after{display:none!important}
+.ib-home .ib-plan--feat h3{background:none;color:#fff!important}
+.ib-home .ib-jr__track i{background:var(--ib-accent)}
+.ib-home .ib-jr__tab:hover{box-shadow:none}
+.ib-home .ib-jr__tab.is-on{box-shadow:0 8px 24px rgba(11,39,52,.18)}
+.ib-home .ib-jr__tab.is-on .ib-jr__ic{box-shadow:none;transform:none}
 /* المسافات: كل شي على 4، الأقسام 80 / 56 بالجوال */
-.ib-home:not(.ib-spage) .ib-sec,.ib-home:not(.ib-spage) .ib-reviews{padding:80px 0!important}
-.ib-home:not(.ib-spage) .ib-partners{padding:64px 0!important}
-.ib-home:not(.ib-spage) .ib-final{padding:80px 0}
-.ib-home:not(.ib-spage) .ib-samples,.ib-home:not(.ib-spage) .ib-feats__grid,.ib-home:not(.ib-spage) .ib-plans{gap:16px}
-.ib-home:not(.ib-spage) .ib-jr__panel{margin-top:24px;padding:24px 32px;border-radius:20px}
-@media (max-width:991px){.ib-home:not(.ib-spage) .ib-plan--feat{transform:none}}
+.ib-home .ib-sec,.ib-home .ib-reviews{padding:80px 0!important}
+.ib-home .ib-partners{padding:64px 0!important}
+.ib-home .ib-final{padding:80px 0}
+.ib-home .ib-samples,.ib-home .ib-feats__grid,.ib-home .ib-plans{gap:16px}
+.ib-home .ib-jr__panel{margin-top:24px;padding:24px 32px;border-radius:20px}
+@media (max-width:991px){.ib-home .ib-plan--feat{transform:none}}
 @media (max-width:767px){
- .ib-home:not(.ib-spage) .ib-sec,.ib-home:not(.ib-spage) .ib-reviews{padding:56px 0!important}
- .ib-home:not(.ib-spage) .ib-partners{padding:48px 0!important}
- .ib-home:not(.ib-spage) .ib-final{padding:56px 0}
- .ib-home:not(.ib-spage) .ib-feat p{font-size:13px}
- .ib-home:not(.ib-spage) .ib-feat h3{font-size:15px}
- .ib-home:not(.ib-spage) .ib-jr__big{font-size:44px}
- .ib-home:not(.ib-spage) .ib-jr__panel{padding:20px}
- .ib-home:not(.ib-spage) .ib-samples,.ib-home:not(.ib-spage) .ib-feats__grid,.ib-home:not(.ib-spage) .ib-plans{gap:12px}
+ .ib-home .ib-sec,.ib-home .ib-reviews{padding:56px 0!important}
+ .ib-home .ib-partners{padding:48px 0!important}
+ .ib-home .ib-final{padding:56px 0}
+ .ib-home .ib-feat p{font-size:13px}
+ .ib-home .ib-feat h3{font-size:15px}
+ .ib-home .ib-jr__big{font-size:44px}
+ .ib-home .ib-jr__panel{padding:20px}
+ .ib-home .ib-samples,.ib-home .ib-feats__grid,.ib-home .ib-plans{gap:12px}
 }
 
 /* v1.41 (3 ديسمبر) — unslop: صفحة التعليق الصوتي (أوزان 500، بلا توهّج، لا نص أصغر من 13، واتساب داخل الشريط بالجوال). unslop by @heydamir (CC BY 4.0) */
@@ -1162,6 +1162,39 @@ html.ib-is-vo .product-card-rating-count{font-size:13px!important}
 html.ib-on .footer .footer-about-us-links-div a,html.ib-on .footer .footer-about-us-links-div p,html.ib-on .footer p,html.ib-on .footer .footer-copyrights{font-size:13px!important}
 html.ib-is-vo .badge-name,html.ib-is-vo .badge-name *{font-size:13px!important;font-weight:500!important}
 html.ib-is-vo .ib-wa-float{font-weight:500}
+/* v1.42 (3 ديسمبر) — unslop: صفحة الباقة + بطاقة «قد يعجبك» (أوزان 500، سعر الباقة بنفس مقاس صفحة التعليق) */
+html.ib-is-vo .ib-per b,html.ib-is-vo .ib-big b,html.ib-is-vo .ib-tile__big b,html.ib-is-vo .ib-from,html.ib-is-vo .product-card-footer .btn{font-weight:500!important}
+html.ib-is-vo .product-formatted-price{font-size:30px!important;line-height:1.2!important}
+/* v1.43 (3 ديسمبر) — العيّنات الجديدة: اسم «صوتٌ يـ…» + الاستخدام + نبرة، وبطاقة الرد الآلي بنسختين */
+.ib-sample p{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ib-tone{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--ib-accent-soft);color:var(--ib-accent-d);font-size:13px;font-weight:500;line-height:1}
+.ib-two{display:inline-flex;gap:4px}
+.ib-two__b{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;border:1px solid var(--ib-line);background:#fff;color:var(--ib-ink);font-size:13px;font-weight:500;line-height:1;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.ib-two__b:hover{border-color:var(--ib-ink)}
+.ib-two__b.is-on{background:var(--ib-ink);border-color:var(--ib-ink);color:#fff}
+.ib-two__b:focus-visible{outline:2px solid var(--ib-accent);outline-offset:2px}
+/* v1.44 (3 ديسمبر) — unslop لكل الصفحات: العيّنات، الباقات، الأسئلة، الصفحات الثابتة، السلة. كحلي سادة، أوزان 500، لا نص أصغر من 13. unslop by @heydamir (CC BY 4.0) */
+html.ib-on .ib-hero{background:var(--ib-ink)}
+html.ib-on .ib-hero::after{display:none}
+html.ib-on .ib-final{background-image:none}
+html.ib-on .ib-phero h1,html.ib-on .ib-hero--s h1{font-weight:600}
+html.ib-on .ib-hero h1 em{color:var(--ib-accent)}
+html.ib-on .ib-reel__play{box-shadow:none;border:1px solid rgba(255,255,255,.18)}
+html.ib-on .ib-handle,html.ib-on .ib-x1c{letter-spacing:0;font-weight:500}
+html.ib-on .ib-play,html.ib-on .ib-play:hover,html.ib-on .ib-play.is-playing,html.ib-on .ib-sample.is-playing{box-shadow:none}
+html.ib-on .ib-wa-float{font-weight:500}
+html.ib-on .ib-btn,html.ib-on .ib-cardbtn,html.ib-on .ib-pill-play,html.ib-on .ib-pill-play__t,html.ib-on .btn-primary,html.ib-on .theme-btn-primary{font-weight:500!important}
+html.ib-on .ib-sample h3{font-size:17px;font-weight:500}
+html.ib-on .ib-sample__go{font-weight:500}
+html.ib-on .ib-sample__n{font-size:13px;color:var(--ib-muted)}
+html.ib-on .ib-next__c h3,html.ib-on .ib-next__c b,html.ib-on .ib-strip h3{font-weight:500}
+html.ib-on .ib-prose h2,html.ib-on .ib-prose h3,html.ib-on .ib-prose strong,html.ib-on .ib-prose b,html.ib-on .ib-prose a{font-weight:500!important}
+/* صفحة الباقات */
+html.ib-on .ib-pk.is-hot{background:var(--ib-ink);border-color:rgba(234,156,51,.6);box-shadow:0 8px 24px rgba(11,39,52,.18)}
+html.ib-on .ib-pk__tag,html.ib-on .ib-pk__big b,html.ib-on .ib-pk__big span,html.ib-on .ib-pk__price,html.ib-on .ib-pk__per em,html.ib-on .ib-pk__per b{font-weight:500}
+/* الأسئلة الشائعة */
+html.ib-on .card-body.text-justify{font-size:15px!important;line-height:1.8!important}
+html.ib-on .ib-note-c a,html.ib-is-cat .ib-strip b,html.ib-is-cat b{font-weight:500!important}
 
 /* أثناء تحميل الواجهة: نخفي المحتوى الأصلي، ويرجع لحاله بعد 4 ثواني لو صار شي */
 .app-content{opacity:0;animation:ibReveal .01s 4s forwards}
