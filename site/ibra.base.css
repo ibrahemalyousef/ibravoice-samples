@@ -1196,6 +1196,10 @@ html.ib-on .ib-pk__tag,html.ib-on .ib-pk__big b,html.ib-on .ib-pk__big span,html
 html.ib-on .card-body.text-justify{font-size:15px!important;line-height:1.8!important}
 html.ib-on .ib-note-c a,html.ib-is-cat .ib-strip b,html.ib-is-cat b{font-weight:500!important}
 
+/* v1.45 (4 ديسمبر): بطاقة الطلب المخصّص بدون سعر بداية + سطر «أطول من دقيقة» */
+.ib-plan__price--txt{font-size:22px;line-height:1.4}
+.ib-plan__long{margin-top:4px;opacity:.85}
+
 /* أثناء تحميل الواجهة: نخفي المحتوى الأصلي، ويرجع لحاله بعد 4 ثواني لو صار شي */
 .app-content{opacity:0;animation:ibReveal .01s 4s forwards}
 html.ib-on .app-content{opacity:1;animation:none}
