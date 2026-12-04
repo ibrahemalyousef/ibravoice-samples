@@ -1204,6 +1204,32 @@ html.ib-on .ib-note-c a,html.ib-is-cat .ib-strip b,html.ib-is-cat b{font-weight:
 .ib-home .ib-plan__price.ib-plan__price--txt,.ib-plan__price.ib-plan__price--txt{font-size:24px;line-height:1.4}
 .ib-plan__long{text-wrap:balance}
 
+/* v1.47 (4 ديسمبر): قلو ودرج الملف التعريفي على البنر وصفحات المنتجات */
+/* البنر: نفس درج الملف التعريفي + حلقات خفيفة من فوق */
+html.ib-on .ib-hero--a,html.ib-on .ib-phero{background:radial-gradient(120% 90% at 85% 0%,#1b4a5f 0%,#0b2734 48%,#061922 100%)}
+html.ib-on .ib-hero--a::before,html.ib-on .ib-phero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:repeating-radial-gradient(circle at 85% 0%,transparent 0 179px,rgba(255,255,255,.05) 180px 181px);
+  mask-image:radial-gradient(70% 90% at 85% 0%,#000 0,transparent 75%);-webkit-mask-image:radial-gradient(70% 90% at 85% 0%,#000 0,transparent 75%)}
+html.ib-on .ib-hero h1 em{color:#f6b552;text-shadow:0 0 28px rgba(234,156,51,.5)}
+html.ib-on .ib-hero__wave{opacity:.3}
+html.ib-on .ib-hero__wave i{background:linear-gradient(180deg,#f8c06a,#ea9c33);box-shadow:0 0 12px rgba(234,156,51,.6)}
+/* الأزرار الذهبية: درج + قلو قوي */
+html.ib-on .ib-btn--accent,html.ib-is-product .btn-add-to-cart,.ib-stick__b{background:linear-gradient(180deg,#f8c06a,#ea9c33)!important;border-color:transparent!important;
+  box-shadow:0 0 0 2px rgba(246,181,82,.6),0 0 36px rgba(234,156,51,.7),0 14px 30px -14px rgba(234,156,51,.8)!important}
+html.ib-on .ib-btn--accent:hover,html.ib-is-product .btn-add-to-cart:hover{box-shadow:0 0 0 2px rgba(246,181,82,.8),0 0 48px rgba(234,156,51,.9),0 14px 30px -14px rgba(234,156,51,.8)!important}
+html.ib-on .ib-pill-play .ib-ic{background:linear-gradient(180deg,#f8c06a,#ea9c33);box-shadow:0 0 0 2px rgba(246,181,82,.55),0 0 22px rgba(234,156,51,.85)}
+html.ib-on .ib-pill-play{border-color:rgba(234,156,51,.45)}
+/* كرت المنتج: درج الملف + إطار ذهبي + رقم يلمع */
+html.ib-on .ib-pvis{background:radial-gradient(120% 80% at 90% 0%,#1b4a5f 0%,#0b2734 48%,#061922 100%);border:1.5px solid rgba(234,156,51,.32);
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08),0 0 40px -10px rgba(234,156,51,.25)}
+html.ib-on .ib-pvis__big b{color:#f6b552;text-shadow:0 0 34px rgba(234,156,51,.55)}
+html.ib-on .ib-pvis__wave i{background:linear-gradient(180deg,#f8c06a,#ea9c33);box-shadow:0 0 12px rgba(234,156,51,.55);opacity:.9}
+html.ib-on .ib-tile{background:radial-gradient(120% 90% at 90% 0%,#1b4a5f 0%,#0b2734 50%,#061922 100%)}
+html.ib-on .ib-tile__big,html.ib-on .ib-tile__big b{text-shadow:0 0 24px rgba(234,156,51,.5)}
+html.ib-on .ib-tile__wave i{background:linear-gradient(180deg,#f8c06a,rgba(234,156,51,.3));box-shadow:0 0 10px rgba(234,156,51,.45)}
+/* زر التشغيل الدائري */
+html.ib-on .ib-play{box-shadow:0 0 0 3px rgba(234,156,51,.35),0 0 22px rgba(234,156,51,.45)}
+
 /* أثناء تحميل الواجهة: نخفي المحتوى الأصلي، ويرجع لحاله بعد 4 ثواني لو صار شي */
 .app-content{opacity:0;animation:ibReveal .01s 4s forwards}
 html.ib-on .app-content{opacity:1;animation:none}
